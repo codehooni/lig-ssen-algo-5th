@@ -49,7 +49,7 @@ string getStr(const string& code, int& i) {
     string res = "";
     int n = code.size();
 
-    while(i < n && code[i] == ']') {
+    while(i < n && code[i] != ']') {
         if(isalpha(code[i])) res += code[i++];
         else {
             int cnt = getNum(code, i);
