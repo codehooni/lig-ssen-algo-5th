@@ -17,6 +17,9 @@ result에 한 번은 이미 들어 있으니까 나머지만 붙인다.
 그래서 문자열을 훑으면서 영문자만 따로 읽는 건 그대로 두고, 괄호 정보는 나중에 넣은 것부터 꺼내도록 했다.
 
 AI 활용
+n = n * 10 + (code[i] - '0'); 숫자부분도움바았다
+그리고 블럭 구조체 추천을받아 사용하였담
+맞다 사실 이문제 나는 진짜 어려웠..
 큐로 처리했을 때 괄호 순서가 꼬이는 예를 확인했고, 스택으로 바꾸는 부분과 글 정리에 도움을 받았습니다.
 
 실패 사유
@@ -25,17 +28,21 @@ AI 활용
 
 */
 
-static void appendText(const string& code, int& i, string& result) {
+static void appendText(const string &code, int &i, string &result)
+{
     int start = i;
     int length = (int)code.size();
-    while (i < length && isalpha((unsigned char)code[i])) {
+    while (i < length && isalpha(code[i]))
+    {
         ++i;
     }
     result.append(code, start, i - start);
 }
 
-string solution(string code) {
-    struct Block {
+string solution(string code)
+{
+    struct Block
+    {
         int start;
         int repeat;
     };
@@ -45,24 +52,30 @@ string solution(string code) {
     int n = 0;
     int length = (int)code.size();
 
-    for (int i = 0; i < length;) {
-        if (code[i] >= '0' && code[i] <= '9') {
+    for (int i = 0; i < length;)
+    {
+        if (code[i] >= '0' && code[i] <= '9')
+        {
             n = n * 10 + (code[i] - '0');
             ++i;
             continue;
         }
-        if (code[i] == '[') {
+        if (code[i] == '[')
+        {
             st.push({(int)result.size(), n});
             n = 0;
             ++i;
             continue;
         }
-        if (code[i] == ']') {
+        if (code[i] == ']')
+        {
             Block block = st.top();
             st.pop();
-            if (block.repeat > 1) {
+            if (block.repeat > 1)
+            {
                 string str = result.substr(block.start);
-                for (int j = 1; j < block.repeat; ++j) {
+                for (int j = 1; j < block.repeat; ++j)
+                {
                     result += str;
                 }
             }
