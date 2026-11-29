@@ -64,6 +64,6 @@ int solution(vector<string> field, int k) {
     }
 
     // Step 2: BFS를 통하여 문제 해결
-    int result = BFS(field,k,start,end);
-    return result;
+    // int result = BFS(field,k,start,end);
+    return BFS(field,k,start,end);
 }
