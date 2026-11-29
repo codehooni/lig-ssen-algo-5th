@@ -65,7 +65,7 @@ string StrExtend(string &str)
             else
             {
                 gwalho = true;
-                temp_sub = "\0";
+                temp_sub.clear();
             }
         }
         else if (str[i] == ']')
