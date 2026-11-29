@@ -31,53 +31,30 @@ using namespace std;
 
 */
 
-int solution(vector<vector<int>> drones, int d)
-{
-    int cnt = 0;
-
+int solution(vector<vector<int>> drones, int d) {
+    // Step 1: 드론이 나타나는 시간(시작 시각)을 기준으로 오름차순 정렬
     sort(drones.begin(), drones.end());
 
-    vector<bool> visited(drones.size(), 0);
+    int answer = 0;
+    long long min_end = drones[0][1];   // 현재 그룹의 가장 이른 끝 시각
 
-    for (int i = 0; i < drones.size(); ++i)
+    // Step 2: 한 번만 순회하면서 그룹 판단
+    for (int i = 1; i < drones.size(); i++)
     {
-        if (visited[i]) continue;
+        long long start = drones[i][0];
+        long long end   = drones[i][1];
 
-        // (5) long long 쓰니 100점 됨..
-        long long min_val = drones[i][0];
-        long long max_val = drones[i][1];
-
-        visited[i] = true;
-
-        for (int j = i; j < drones.size(); ++j)
-        {
-            if (visited[j]) continue;
-
-            long long start = drones[j][0];
-            long long end = drones[j][1];
-
-            // j의 시작값이 i의 시작값 ~ i의 종료값 + d 사이에 있다면
-            if (start >= min_val && start <= max_val + d)
-            {
-                // 카운트를 올린다. 근데 값 범위 축소가 필요할 듯 한데, 위에서 min_val, max_val을 선언하자.
-                // (1) 44.44점
-                // min_val = min(end, min_val);
-                // max_val = min_val + d;
-                // (2) 55.56점
-                min_val = max(start, min_val);
-                max_val = min(end, max_val);
-                // (4) 출력 지우니 77.78점
-                // cout << "min: " << min_val << ", max: " << max_val << endl;
-                visited[j] = true;
-            }
-            else // (3) 이거 추가하니 62.96점
-            {
-                break;
-            }
+        if (start > min_end + d)
+        {      // 현재 가동 범위로는 못 잡음 → 새로 가동
+            answer++;
+            min_end = end;
         }
-
-        ++cnt;
+        else
+        {                        // 같은 그룹 → 가동 시점을 더 앞으로 당김
+            min_end = min(min_end, end);
+        }
     }
 
-    return cnt;
+    ++answer;                           // 마지막 그룹
+    return answer;
 }
