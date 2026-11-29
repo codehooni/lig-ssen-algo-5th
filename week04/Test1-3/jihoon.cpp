@@ -23,29 +23,29 @@
 
 */
 
-#include <iostream>
 #include <string>
-#include <vector>
 #include <cctype>
 
 using namespace std;
 
-int i;
-
-int getNum(const string code) {
-    int start = i, len = 0;
-    while(isdigit(code[i++])) len++;
-    return stoi(code.substr(start, len));
+int getNum(const string& code, int& i) {
+    int num = 0;
+    while(isdigit(code[i])) num = num * 10 + (code[i++] - '0');
+    i++;
+    return num;
 }
 
-string getStr(const string code) {
+string getStr(const string& code, int& i) {
     string res = "";
+    int n = code.size();
 
-    while(code[i] != ']') {
-        while(isalpha(code[i])) res += code[i++];
-        if(isdigit(code[i])) {
-            int cnt = getNum(code);
-            string newRes = getStr(code);
+    while(i < n) {
+        if(code[i] == ']') break;
+        if(isalpha(code[i])) res += code[i++];
+        else {
+            int cnt = getNum(code, i);
+            string newRes = getStr(code, i);
+
             for(int j = 0; j < cnt; j++) res += newRes;
             i++;
         }
@@ -55,20 +55,6 @@ string getStr(const string code) {
 }
 
 string solution(string code) {
-
-    string answer = "";
-    int n = code.size();
-
-    for(i = 0; i < n; i++) {
-        char c = code[i];
-
-        if(isalpha(c)) answer += c;
-        if(isdigit(c)) {
-            int cnt = getNum(code);
-            string newRes = getStr(code);
-            for(int j = 0; j < cnt; j++) answer += newRes;
-        }
-    }
-
-    return answer;
+    int i = 0;
+    return getStr(code, i);
 }
