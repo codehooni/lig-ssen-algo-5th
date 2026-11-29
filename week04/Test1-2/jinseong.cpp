@@ -24,12 +24,12 @@ int solution(vector<vector<int>> drones, int d) {
     sort(drones.begin(), drones.end(), comp);
 
     int answer = 1;
-    unsigned int last_on = (unsigned int)(drones[0][1] + d);
+    unsigned int last_on = (unsigned int)(drones[0][1]) + d;
 
     for (int i = 1; i < drones.size(); i++) {
         if (last_on < drones[i][0]) {
             answer += 1;
-            last_on = (unsigned int)(drones[i][1] + d);
+            last_on = (unsigned int)(drones[i][1]) + d;
         }
     }
 
