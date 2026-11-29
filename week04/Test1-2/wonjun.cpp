@@ -24,7 +24,8 @@ int solution(vector<vector<int>> drones, int d) {
     long long last = LLONG_MIN;  // 마지막 가동 시각
   
     for (auto& [hi, lo] : iv) {
-        if (count > 0 && lo <= last) continue;
+        //if (count > 0 && lo <= last) continue;
+        if (lo <= last) continue;
         
         last = hi;     // 새로 설치 시 last 갱신
         count++;
