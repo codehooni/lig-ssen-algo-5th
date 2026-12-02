@@ -69,17 +69,18 @@ string Inv(string p) {
     return p;
 }
 // p와 p를 나눈 u,v에 대해서 올바른 문자열 변환 과정
-string balance(string p, const pair<string,string>& uv) {
+string balance(const string& p) {
     if (isRight(p)) return p;
     
-    string balanceV = balance(uv.second, getUV(uv.second)); // v에서 재귀수행
+    auto [u, v] = getUV(p);
+    string balanceV = balance(v); // v에서 재귀수행
     // 올바른 문자열 -> u + balance(v)
-    if (isRight(uv.first)) {
-        return uv.first + balanceV;
+    if (isRight(u)) {
+        return u + balanceV;
     }
     // 올바른 문자열X -> ( + balance(v) + ) + u.substr(1, u.size()-2)반전
     string resultS = "(" + balanceV + ")";
-    string InvU = Inv(uv.first.substr(1, uv.first.size()-2));
+    string InvU = Inv(u.substr(1, u.size()-2));
     //cout << endl << resultS << " + " << InvU;
     return resultS + InvU;
 }
@@ -90,5 +91,5 @@ string solution(string p) {
     if (isRight(p)) return p;
     
     pair<string, string> uv = getUV(p);
-    return balance(p, uv);
+    return balance(p);
 }
