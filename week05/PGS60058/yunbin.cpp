@@ -1,12 +1,5 @@
 #include <string>
-#include <vector>
 
-using namespace std;
-string u;
-
-
-#include <string>
-#include <utility>
 using namespace std;
 
 
