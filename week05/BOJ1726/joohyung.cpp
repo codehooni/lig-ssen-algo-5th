@@ -7,7 +7,7 @@
 using namespace std;
 // 알고리즘 : BFS
 // 시간 복잡도: O(행의 개수 * 열의 개수 * 방향 4)
-// 풀이 방법:
+// 풀이 방법: 상태를 2차원 좌표 + 현재 화살표 방향까지 고려한 3차원으로 설정하여 BFS 돌림
 
 int arr[MAX+1][MAX+1];
 typedef struct state{
