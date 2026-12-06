@@ -25,7 +25,7 @@ AI 사용:
 #include <string>
 #include <vector>
 #include <queue>
-#include <algorithm> // pair
+#include <tuple> // pair
 
 using namespace std;
 
@@ -39,7 +39,6 @@ int solution(int x, int y, int n) {
     
     while(!q.empty()) {
         auto [num, cnt] = q.front(); q.pop();
-        cnt = abs(cnt);
         
         if(num == y) return cnt;
         
