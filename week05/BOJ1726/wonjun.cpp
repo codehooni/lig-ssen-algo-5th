@@ -98,16 +98,14 @@ void solveMaze() {
         }
 
         //Go 1 ~ 3
-        if (rr.cnt < maxCnt - 1) {
-            for (int g = 1; g <= 3; g++) {
-                Robot gr = rr;
-                if (!gr.moveRobot(g)) break;
-                enqueue(gr);
-            }
-            // TurnL, TurnR
-            enqueue(rr.turnL());
-            enqueue(rr.turnR());
+        for (int g = 1; g <= 3; g++) {
+            Robot gr = rr;
+            if (!gr.moveRobot(g)) break;
+            enqueue(gr);
         }
+        // TurnL, TurnR
+        enqueue(rr.turnL());
+        enqueue(rr.turnR());
     }
 }
 
