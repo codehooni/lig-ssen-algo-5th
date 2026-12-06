@@ -27,8 +27,9 @@ AI 사용
 
 3. 자료구조
 - map: vector<vector<int>> (테두리 -1)
-- visited: vector<vector<vector<int>>> [r][c][d]
-- q: queue<tuple<int, int, int, int>> // r, c, d, k
+- dist: vector<vector<vector<int>>> [r][c][d], 미방문 -1
+- q: queue<Node> // r, c, d
+- 방향: 0 동, 1 남, 2 서, 3 북 (시계 방향), 입력은 toDir로 변환
 
 */
 
@@ -40,7 +41,14 @@ AI 사용
 
 using namespace std;
 
-int D[5][2] = {{/*사용x*/}, {0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+int D[5][2] = {{}, {0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+
+struct Node {
+    int r, c, d;
+    bool operator==(const Node& other) const {
+        return r == other.r && c == other.c && d == other.d;
+    }
+};
 
 int main() {
     ios::sync_with_stdio(false);
@@ -51,47 +59,47 @@ int main() {
     cin >> N >> M;
 
     vector<vector<int>> map(N + 2, vector<int>(M + 2, -1));
-    vector<vector<vector<int>>> visited(N + 2, vector<vector<int>>(M + 2, vector<int>(4 + 1, 0)));
+    vector<vector<vector<int>>> dist(N + 2, vector<vector<int>>(M + 2, vector<int>(4 + 1, -1)));
     
     for(int r = 1; r <= N; r++)
         for(int c = 1; c <= M; c++)
             cin >> map[r][c];
 
-    tuple<int, int, int> s, e;
-    cin >> get<0>(s) >> get<1>(s) >> get<2>(s);
-    cin >> get<0>(e) >> get<1>(e) >> get<2>(e);
+    Node s, e;
+    cin >> s.r >> s.c >> s.d >> e.r >> e.c >> e.d;
 
     // logic
-    queue<tuple<int, int, int, int>> q;
-    q.push({get<0>(s), get<1>(s), get<2>(s), 0});
-    visited[get<0>(s)][get<1>(s)][get<2>(s)] = 1;
+    queue<Node> q;
+    q.push(s);
+    dist[s.r][s.c][s.d] = 0;
 
     while(!q.empty()) {
-        auto [cr, cc, cd, k] = q.front(); q.pop();
+        auto c = q.front(); q.pop();
+        int k = dist[c.r][c.c][c.d];
 
-        if(e == tie(cr, cc, cd)) {
+        if(c == e) {
             cout << k;
             return 0;
         }
 
         // Command 1
         for(int i = 1; i <= 3; i++) {
-            int nr = cr + D[cd][0] * i, nc = cc + D[cd][1] * i;
+            int nr = c.r + D[c.d][0] * i, nc = c.c + D[c.d][1] * i;
 
             if(map[nr][nc] != 0) break;
-            if(visited[nr][nc][cd]) continue;
+            if(dist[nr][nc][c.d] != -1) continue;
 
-            visited[nr][nc][cd] = k + 1;
-            q.push({nr, nc, cd, k + 1});
+            dist[nr][nc][c.d] = k + 1;
+            q.push({nr, nc, c.d});
         }
 
         // Command 2
-        for(int i = 1; i <= 2; i++) {
-            int nd = (2 - (cd / 3) * 2) + i;
-            if(visited[cr][cc][nd]) continue;
+        for (int i = 1; i <= 2; i++) {
+            int nd = (2 - (c.d / 3) * 2) + i; // 동(1)·서(2) → 남(3)·북(4), 남(3)·북(4) → 동(1)·서(2)
+            if(dist[c.r][c.c][nd] != -1) continue;
 
-            visited[cr][cc][nd] = k + 1;
-            q.push({cr, cc, nd, visited[cr][cc][nd]});
+            dist[c.r][c.c][nd] = k + 1;
+            q.push({c.r, c.c, nd});
         }
     }
 
