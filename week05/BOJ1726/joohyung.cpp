@@ -10,9 +10,12 @@ using namespace std;
 // 풀이 방법: 상태를 2차원 좌표 + 현재 화살표 방향까지 고려한 3차원으로 설정하여 BFS 돌림
 
 int arr[MAX+1][MAX+1];
-typedef struct state{
+struct State{
     int r,c,dir;
-} State;
+    bool operator==(const State& o) const {
+        return r == o.r && c == o.c && dir == o.dir;
+    }
+};
 
 int dr[5]= {0,0,0,1,-1}; // 1: 동 ,2: 서, 3: 남, 4: 북
 int dc[5] = {0,1,-1,0,0}; // 1: 동 ,2: 서, 3: 남, 4: 북
@@ -47,7 +50,7 @@ int main(void) {
         State cur = q.front();
         q.pop();
 
-        if (cur.r==end.r && cur.c==end.c && cur.dir == end.dir){
+        if (cur==end){
             cout<<dist[cur.r][cur.c][cur.dir];
             break;
         }
@@ -69,14 +72,13 @@ int main(void) {
         int l_dir = turnL[cur.dir];
         int r_dir = turnR[cur.dir];
 
-        if(dist[cur.r][cur.c][l_dir]==-1) {
-            dist[cur.r][cur.c][l_dir]=dist[cur.r][cur.c][cur.dir]+1;
-            q.push({cur.r,cur.c,l_dir});
-        }
-
-        if(dist[cur.r][cur.c][r_dir]==-1) {
-            dist[cur.r][cur.c][r_dir]=dist[cur.r][cur.c][cur.dir]+1;
-            q.push({cur.r,cur.c,r_dir});
+        for(int next_dir: {l_dir, r_dir}) {
+            if (dist[cur.r][cur.c][next_dir]==-1)
+            {
+                dist[cur.r][cur.c][next_dir]=dist[cur.r][cur.c][cur.dir]+1;
+                q.push({cur.r, cur.c, next_dir});
+            }
+            
         }
 
     }

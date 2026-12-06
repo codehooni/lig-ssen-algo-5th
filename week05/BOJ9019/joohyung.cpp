@@ -14,43 +14,6 @@ using namespace std;
 //   - visited[x]: 상태 x를 이미 큐에 넣었는지 여부 (중복 방문 방지)
 //   - hist[x]   : A에서 x까지 오는 데 사용한 연산 문자열
 
-int Double (const int &a){
-    return (a*2)%MAX_N;
-}
-int Sub (const int &a){
-   return a == 0 ? 9999 : a - 1; 
-}
-int turnL(const int &a) {
-    int digit[4];
-    int tmp=a;
-    for (int i=3;i>=0;i--){
-        digit[i]=tmp%10;
-        tmp/=10;
-    }
-
-    int answer = 0;
-    for(int i=1;i<=3;i++) {
-        answer=answer*10+digit[i];
-    }
-    answer=answer*10+digit[0];
-    return answer;
-}
-
-int turnR(const int &a) {
-    int digit[4];
-    int tmp=a;
-    for (int i=3;i>=0;i--){
-        digit[i]=tmp%10;
-        tmp/=10;
-    }
-
-    int answer =digit[3];
-    for(int i=0;i<3;i++) {
-        answer=answer*10+digit[i];
-    }
-    return answer;
-}
-
 int main(){
     int T;
     cin >> T;
@@ -74,32 +37,21 @@ int main(){
                 break;
             }
 
-            int nextD=Double(cur);
-            if(!visited[nextD]) {
-                hist[nextD]=hist[cur]+"D";
-                visited[nextD]=true;
-                q.push(nextD);
-            }
+             int next[4] = {
+                (cur * 2) % MAX_N,                    // D
+                cur == 0 ? 9999 : cur - 1,            // S
+                (cur % 1000) * 10 + cur / 1000,       // L
+                cur / 10 + (cur % 10) * 1000          // R
+            };
+            const char op[4] = {'D', 'S', 'L', 'R'};
 
-            int nextS=Sub(cur);
-            if(!visited[nextS]) {
-                hist[nextS]=hist[cur]+"S";
-                visited[nextS]=true;
-                q.push(nextS);
-            }
-
-            int nextL=turnL(cur);
-            if(!visited[nextL]) {
-                hist[nextL]=hist[cur]+"L";
-                visited[nextL]=true;
-                q.push(nextL);
-            }
-
-            int nextR=turnR(cur);
-            if(!visited[nextR]) {
-                hist[nextR]=hist[cur]+"R";
-                visited[nextR]=true;
-                q.push(nextR);
+            for (int k = 0; k < 4; k++) {
+                int nx = next[k];
+                if (!visited[nx]) {
+                    visited[nx] = true;
+                    hist[nx] = hist[cur] + op[k];
+                    q.push(nx);
+                }
             }
         }
     }

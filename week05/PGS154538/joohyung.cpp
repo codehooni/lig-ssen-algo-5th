@@ -23,23 +23,13 @@ int solution(int x, int y, int n) {
     while(!q.empty()) {
         int cur = q.front();
         q.pop();
-        for (int i = 0; i < 3; i ++)
-        {
-            int tmp;
-            if(i == 0) // Case 1: 현재 값에서 2를 곱하라
-            {tmp=cur*2; }
-            else if (i==1) { // Case 2: 현재 값에서 3을 곱하라
-                tmp = cur*3;
-            }
-            else { // Case 3: 현재 값에서 n을 더하라
-                tmp=cur+n;
-            }
-            
-            if (tmp<=y && visited[tmp] == -1) { // queue의 push가 가능한 경우
-                visited[tmp]=visited[cur]+1;
-                q.push(tmp);
+        for (int next: {cur+n,cur*2,cur*3}){
+            if(next<=y && visited[next]==-1){
+                visited[next]=visited[cur]+1;
+                q.push(next);
             }
         }
+        
     }
     return visited[y];
 }
