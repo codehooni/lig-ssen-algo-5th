@@ -123,21 +123,22 @@ int Bfs(void)
         int len_r = dr[curr.dir];
         int len_c = dc[curr.dir];
 
-        // Go1
-        if (curr.r + len_r <= M && curr.r + len_r >= 1 && curr.c + len_c <= N && curr.c + len_c >= 1 && !graph[curr.r + len_r][curr.c + len_c])
+        // Go1~3 
+        for (int i = 1; i <= 3; ++i)
         {
-            q.push({curr.r + len_r, curr.c + len_c, curr.dir, curr.cnt + 1});
-            if (curr.r + 2 * len_r <= M && curr.r + 2 * len_r >= 1 && curr.c + 2 * len_c <= N && curr.c + 2 * len_c >= 1 && !graph[curr.r + 2 * len_r][curr.c + 2 * len_c])
+            int nr = curr.r + i * len_r;
+            int nc = curr.c + i * len_c;
+
+            if (nr <= M && nr >= 1 && nc <= N && nc >= 1 && !graph[nr][nc])
             {
-                // Go2
-                q.push({curr.r + 2 * len_r, curr.c + 2 * len_c, curr.dir, curr.cnt + 1});
-                if (curr.r + 3 * len_r <= M && curr.r + 3 * len_r >= 1 && curr.c + 3 * len_c <= N && curr.c + 3 * len_c >= 1 && !graph[curr.r + 3 * len_r][curr.c + 3 * len_c])
-                {
-                    // Go3
-                    q.push({curr.r + 3 * len_r, curr.c + 3 * len_c, curr.dir, curr.cnt + 1});
-                }
+                q.push({nr, nc, curr.dir, curr.cnt + 1});
+            }
+            else
+            {
+                break;
             }
         }
+
         // Turn Left
         switch(curr.dir)
         {
