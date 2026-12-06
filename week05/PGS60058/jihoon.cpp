@@ -1,63 +1,49 @@
 /*
 
-0. 선택근거: 단순 한 구현 문제
+0. 선택근거: 문제에 주어진 과정을 그대로 따라가는 구현 문제
 
 1. 아이디어:
-- 빈 문자열은 미리 처리
-- w를 u, v로 분리
-- if (u == "올바른 괄호 문자열")
-    - u에 res를 이어 붙인다.
-- else
-    - 첫 번째 문자로 '(' 붙이기
-    - v에 대해 결과 문자열
+- 빈 문자열이면 빈 문자열 반환
+- 카운터('(' +1, ')' -1)가 처음 0이 되는 지점에서 u, v로 분리
+- u는 더 이상 나눌 수 없는 균형잡힌 문자열이므로
+  u[0] == '('이면 올바른 괄호 문자열
+- 올바르면: u + solution(v)
+- 아니면: "(" + solution(v) + ")" + (u의 양 끝을 뺀 뒤 괄호 방향을 뒤집은 문자열)
 
 2. 시간복잡도:
+- 재귀 단계마다 substr과 문자열 연결로 O(N), 깊이 최대 N/2
 - O(N^2): N ⩽ 1,000
 
 3. 자료구조:
-- answer: string
+- u, v: string
 
 */
 
-#include <iostream>
+#include <tuple>
+#include <utility>
 #include <string>
-#include <vector>
-#include <stack>
-#include <algorithm>
 
 using namespace std;
 
 pair<string, string> split(string& w) {
-    if(w.empty()) return {"", ""};
-    
-    stack<char> s;
-    int idx = 0;
-    s.push(w[idx++]);
-    
-    while(!s.empty()) {
-        char c = s.top();
-        if(c == w[idx]) s.push(w[idx++]);
-        else {
-            s.pop();
-            idx++;
-        }
+
+    int bal = 0;
+    for (int i = 0; i < w.size(); i++) {
+        bal += (w[i] == '(') ? 1 : -1;
+        if (bal == 0) return {w.substr(0, i + 1), w.substr(i + 1)};
     }
-    
-    return {w.substr(0, idx), w.substr(idx, w.size() - idx)};
+
+    return {"", ""};
 }
 
-bool isRight(string& w) {
-    stack<char> s;
-    
-    for(auto& c: w) {
-        if(c == '(') s.push('(');
-        else {
-            if(s.empty()) return false;
-            else s.pop();
-        }
-    }
-    
-    return s.empty();
+bool isRight(string& u) {
+    return u[0] == '(';
+}
+
+string trimAndFlip(string& u) {
+    string res = "";
+    for(int i = 1; i < u.size() - 1; i++) res += (u[i] == '(') ? ')' : '(';
+    return res;
 }
     
 string solution(string p) {
@@ -68,10 +54,5 @@ string solution(string p) {
     
     if(isRight(u)) return u + solution(v);
 
-    string answer = "(";
-    answer += solution(v);
-    answer += ')';
-    for(int i = 1 ; i < u.size() - 1; i++) answer.push_back(u[i] == '(' ? ')' : '(');
-
-    return answer;
+    return "(" + solution(v) + ")" + trimAndFlip(u);
 }
