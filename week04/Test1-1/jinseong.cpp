@@ -15,7 +15,7 @@ using namespace std;
 */
 
 #define MAX_N 100
-#define MAX_M 100ㄴ
+#define MAX_M 100
 #define MAX_K 10
 
 typedef struct _Drone {
