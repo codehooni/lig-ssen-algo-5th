@@ -1,59 +1,71 @@
 #include <iostream>
-#define MAX_N (100000 + 2)
-#define MAX_M (100000 + 2)
+#define MAX_N (10000 + 2)
 
 using namespace std;
 
 /*
- 1. 핵심 로직 : 길이가 N인 수열을 입력 받으면서 구간 합 배열을 구성함
+ 1. 핵심 로직 : 구간합을 구한 뒤, 투 포인터로 성립하는 값을 구한다.
  2. 선택 근거
-    1) 알고리즘 : 자명한 구간합 문제이므로 구간합으로 접근했다. 특히 시간 제한이 1초이므로 구간합을 써야 했다.
-    2) 자료구조 : 구간 합 배열 : 단순 배열 -> 크기가 100000 + 2로 크지 않으므로 정적인 배열로 선언했다. 출력 배열 : 정적 배열 -> 크기가 100000 + 2로 크지 않으므로 정적인 배열로 선언했다.
- 3. 시간 복잡도 : O(N + 2 * M) = O(N + M);
+    1) 알고리즘
+        a. 수열의 연속된 구간의 합이라는 키워드에서 구간합을 떠올렸고, 합을 성립하는 조합을 구하는 것에는 투 포인터가 적합하다고 생각했다.
+    2) 자료구조
+        a. 합 배열: 길이가 짧으므로 합배열을 사용했다.
+ 3. 시간 복잡도 : O(N)
 */
 
 /*
-1. 수 N개 -> i번째 수부터 j번째 수까지의 합
-2. 첫 줄 수의 개수 N, 합을 구해야 하는 횟수 M
-3. 둘째 줄에는 N개의 수 (1000이하 자연수)
-4. 구간 i, j
-
-바로 구현하면 될 듯
-바로 합 배열만 만들면 될 듯
+1. N개의 수로 된 수열 A[1] ~ A[N]
+2. i에서 j번째 수까지의 합 A[i] ~ A[j] == M이 되는 경우 -> 윈도우 크기가 고정이 아니므로 투 포인터 + 구간합
 */
+
 int sum_arr[MAX_N] = { 0 };
-int ans_arr[MAX_M] = { 0 };
 
 int main()
 {
     ios::sync_with_stdio(false);
     cin.tie(NULL);
 
-    int N, M;
+    freopen("test.txt", "r", stdin);
 
-    cin >> N >> M;
+    int N;
+    long long M;
+    cin >> N;
+    cin >> M;
 
-    // 1) 입력 받으면서 합 배열 만들기
     for (int i = 1; i <= N; ++i)
     {
-        int a;
-        cin >> a;
-        sum_arr[i] = sum_arr[i - 1] + a;
+        int num;
+        cin >> num;
+        sum_arr[i] = sum_arr[i - 1] + num;
     }
 
-    // 2) 답 구하기
-    for (int k = 0; k < M; ++k)
+    int s_idx = 0;
+    int e_idx = 0;
+
+    long long sum = 0;
+    long long count = 0;
+
+    while (s_idx <= e_idx)
     {
-        int i, j;
-        cin >> i >> j;
-        ans_arr[k] = (sum_arr[j] - sum_arr[i - 1]);
+        int sum = sum_arr[e_idx] - sum_arr[s_idx];
+        if (sum == M)
+        {
+            ++count;
+            if (e_idx > N) break;
+            ++e_idx;
+        }
+        else if (sum > M)
+        {
+            ++s_idx;
+        }
+        else if (sum < M)
+        {
+            if (e_idx > N) break;
+            ++e_idx;
+        }
     }
 
-    // 3) 답 출력하기
-    for (int i = 0; i < M; ++i)
-    {
-        cout << ans_arr[i] << '\n';
-    }
+    cout << count << '\n';
 
     return 0;
 }
