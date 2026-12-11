@@ -30,7 +30,8 @@ int main() {
 		}
 		else { // Case 2: 누적합이 더 큰 경우
 			sum -= arr[front++];
-            if (front>rear){ // Case 2-1: front가 rear보다 커지는 경우 한 원솟값이 M보다 큰 경우
+            if (front>rear){ // Case 2-1: 원소 하나가 M보다 커서 구간이 비어버린 경우 (front > rear)
+			//           → rear를 front 위치로 옮겨 원소 하나짜리 구간으로 다시 시작
                 sum+=arr[++rear];
             }
 		}
