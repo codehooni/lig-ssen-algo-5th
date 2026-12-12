@@ -3,8 +3,11 @@ using namespace std;
 // 접근 방식 : 모든 원소가 자연수이므로 우측 확장시 구간 합은 증가하고 좌측 축소시에는 감소한다.
 //        투 포인터 방식으로 구간합의 차가 M이 되는 총 개수를 반환한다.
 // 시간 복잡도 : O(N).
+// 자료 구조 :
+// - int : N, M
+// - int[] : sum_list
 
-void input(int& N,int& M,int sum_list[10001]){
+void input(int& N,int& M,int sum_list[]){
     int temp;
     cin >> N >> M;
     for (int i=1;i<=N;i++){
@@ -13,7 +16,7 @@ void input(int& N,int& M,int sum_list[10001]){
     }
 }
 
-int mcount(int N,int M,int sum_list[10001]){
+int mcount(int N,int M,int sum_list[]){
     int answer=0;
     
     int first=0;

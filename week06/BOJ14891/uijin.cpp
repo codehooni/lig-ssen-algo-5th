@@ -3,7 +3,23 @@
 using namespace std;
 
 // 접근 방식 : 개별 톱니바퀴를 Gear 객체로 정의, 4개 톱니바퀴의 상호작용을 GearSystem 객체에서 관리.
-// 시간 복잡도 : O(K).
+// class Gear
+// - 보유 자료 : 8자리 비트 gear_bit
+// - 보유 기능 : 8자리 비트값 저장 명령(input), 바퀴의 위/왼쪽/오른쪽 비트 반환 명령 (top/left/right)
+//              바퀴 회전 명령( rotate(direction) )
+// class GearSystem
+// - 보유 자료 : 크기 4의 Gear 배열 gear_array.
+// - 보유 기능 : 4개의 비트값 저장 명령 (input)
+//               회전해야 할 바퀴와 방향(no,dir)이 주어질 때 전체 톱니바퀴의 회전 방향 배열을 생성하는 기능.
+//               생성한 회전 방향 배열을 각 바퀴에 적용시켜 회전 명령을 내리는 기능. rotate(no,dir)
+//               4개의 톱니바퀴 상태로부터 점수를 계산하는 기능. (score)
+// 
+// 시간 복잡도 : O(K). K : 회전 명령의 개수.
+// 자료 구조 :
+// - bitset<8> : Gear.gear_bit
+// - Gear[4] : GearSystem.gear_array
+// - int[4] : rotate_array
+
 class Gear{
 private:
     bitset<8> gear_bit;
