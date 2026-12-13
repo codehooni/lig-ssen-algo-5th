@@ -7,7 +7,6 @@
 #include <iostream>
 #include <filesystem>
 #include <algorithm>
-#include <climits>
 
 using namespace std;
 
@@ -26,37 +25,13 @@ void Init()
         sum += arr[i];
         P[i] = sum;
     }
-    //sort(arr, arr + N);
-}
-
-void arr_print()
-{
-    for(int i = 0; i < N; i++)
-    {
-        cout << arr[i];
-    }
-    cout << endl;
-}
-
-int file_check()
-{
-    freopen("input.txt", "r", stdin);
-    cout << filesystem::current_path() << '\n';
-    if (freopen("input.txt", "r", stdin) == nullptr) 
-    {
-        cerr << "input.txt를 열 수 없습니다.\n";
-        return 1;
-    }
-    return 0;
 }
 
 int main()
 {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    //file_check();
     Init();
-    //arr_print();
     for(int k = 0; k < M; k++)
     {
         int i, j;

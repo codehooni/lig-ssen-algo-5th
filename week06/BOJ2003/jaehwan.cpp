@@ -18,6 +18,11 @@ int N, M, j;
 int arr[10000 + 5];
 int P[10000 + 5];
 
+int Guganhap(int i, int j)
+{
+    return P[j] - P[i] + arr[i];
+}
+
 void Init()
 {
     cin >> N >> M;
@@ -25,7 +30,6 @@ void Init()
     {
         cin >> arr[i];
     }
-    //sort(arr, arr + N);
     int sum = 0;
     for(int i = 0; i < N; i++)
     {
@@ -43,34 +47,19 @@ void arr_print()
     cout << endl;
 }
 
-int file_check()
-{
-    freopen("input.txt", "r", stdin);
-    cout << filesystem::current_path() << '\n';
-    if (freopen("input.txt", "r", stdin) == nullptr) 
-    {
-        cerr << "input.txt를 열 수 없습니다.\n";
-        return 1;
-    }
-    return 0;
-}
 
 int main()
 {
-    //file_check();
     Init();
     int answer = 0;
-    //arr_print();
     for(int i = 0; i < N; i++)
     {
-        while(j < N - 1 && P[j] - P[i] + arr[i] < M) j++;
-        if(P[j] - P[i] + arr[i] == M) 
+        while(j < N - 1 && Guganhap(i, j) < M) j++;
+        if(Guganhap(i, j) == M) 
         {
-            //cout << "i : " << i << " j : " << j << endl;
             answer++;
         }
     }
-    //
     cout << answer;
     return 0;
 }

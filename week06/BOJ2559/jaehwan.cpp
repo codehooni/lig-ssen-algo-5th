@@ -8,7 +8,6 @@
 #include <iostream>
 #include <filesystem>
 #include <algorithm>
-#include <climits>
 
 using namespace std;
 
@@ -29,43 +28,18 @@ void Init()
     max_ = sum;
 }
 
-void arr_print()
-{
-    
-}
-
-int file_check()
-{
-    freopen("input.txt", "r", stdin);
-    cout << filesystem::current_path() << '\n';
-    if (freopen("input.txt", "r", stdin) == nullptr) 
-    {
-        cerr << "input.txt를 열 수 없습니다.\n";
-        return 1;
-    }
-    return 0;
-}
-
 int main()
 {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    //file_check();
     Init();
-    //arr_print();
     int en = K;
     int st = 0;
-    //cout << "sum : " << sum << endl;
     while(en < N)
     {
         sum -= arr[st++];
         sum += arr[en++];
-        //cout << "sum : " << sum << endl;
-        if(sum > max_)
-        { 
-            //cout << "max : " << max_ << endl;
-            max_ = sum;
-        }
+        max_ = max(max_, sum);
     }
     cout << max_;
     return 0;
