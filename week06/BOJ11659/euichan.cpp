@@ -22,7 +22,6 @@ using namespace std;
 바로 합 배열만 만들면 될 듯
 */
 int sum_arr[MAX_N] = { 0 };
-int ans_arr[MAX_M] = { 0 };
 
 int main()
 {
@@ -41,18 +40,12 @@ int main()
         sum_arr[i] = sum_arr[i - 1] + a;
     }
 
-    // 2) 답 구하기
+    // 2) 답 구하고 출력하기
     for (int k = 0; k < M; ++k)
     {
         int i, j;
         cin >> i >> j;
-        ans_arr[k] = (sum_arr[j] - sum_arr[i - 1]);
-    }
-
-    // 3) 답 출력하기
-    for (int i = 0; i < M; ++i)
-    {
-        cout << ans_arr[i] << '\n';
+        cout << (sum_arr[j] - sum_arr[i - 1]) << '\n';
     }
 
     return 0;
