@@ -25,7 +25,7 @@ int main()
     ios::sync_with_stdio(false);
     cin.tie(NULL);
 
-    freopen("test.txt", "r", stdin);
+    // freopen("test.txt", "r", stdin);
 
     int N;
     long long M;
@@ -45,7 +45,7 @@ int main()
     long long sum = 0;
     long long count = 0;
 
-    while (s_idx <= e_idx)
+    while (e_idx <= N)
     {
         int sum = sum_arr[e_idx] - sum_arr[s_idx];
         if (sum == M)
