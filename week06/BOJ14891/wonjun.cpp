@@ -22,27 +22,43 @@ void spinGear(int cNum, int dir) {
 	string& s = clockgear[cNum];
 	if (dir == 1) {
 		s = s.back() + s.substr(0, 7);
-	}
-	else {
+	} else {
 		s = s.substr(1) + s.front();
 	}
 }
 void spinClock(int cNum, int dir) {
+	int rotDir[4] = { 0, 0, 0, 0 };
+    rotDir[cNum] = dir;
 
-	spinGear(cNum, dir);
+    // 1. 회전 전 상태 기준으로 왼쪽 연쇄 방향 결정
+    for (int i = cNum - 1; i >= 0; i--) {
+        if (clockgear[i][2] == clockgear[i + 1][6]) break;
+		rotDir[i] = -rotDir[i + 1];
+    }
 
-	int tempDir = dir;
-	for (int i = cNum - 1; i >= 0; i--) {
-		if (clockgear[i][2] != clockgear[i + 1][6]) break;
-		tempDir *= -1;
-		spinGear(i, tempDir);
-	}
-	tempDir = dir;
-	for (int i = cNum + 1; i < 4; i++) {
-		if (clockgear[i - 1][2] != clockgear[i][6]) break;
-		tempDir *= -1;
-		spinGear(i, tempDir);
-	}
+    // 2. 회전 전 상태 기준으로 오른쪽 연쇄 방향 결정
+    for (int i = cNum + 1; i < 4; i++) {
+        if (clockgear[i - 1][2] == clockgear[i][6]) break;
+		rotDir[i] = -rotDir[i - 1];
+    }
+
+    for (int i = 0; i < 4; i++) {
+        if (rotDir[i] != 0) spinGear(i, rotDir[i]);
+    }
+	// spinGear(cNum, dir);
+
+	// int tempDir = dir;
+	// for (int i = cNum - 1; i >= 0; i--) {
+	// 	if (clockgear[i][2] != clockgear[i + 1][6]) break;
+	// 	tempDir *= -1;
+	// 	spinGear(i, tempDir);
+	// }
+	// tempDir = dir;
+	// for (int i = cNum + 1; i < 4; i++) {
+	// 	if (clockgear[i - 1][2] != clockgear[i][6]) break;
+	// 	tempDir *= -1;
+	// 	spinGear(i, tempDir);
+	// }
 }
 
 int clockValue() {
