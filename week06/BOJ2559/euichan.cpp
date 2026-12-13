@@ -27,7 +27,7 @@ int main()
     ios::sync_with_stdio(false);
     cin.tie(NULL);
 
-    freopen("test.txt", "r", stdin);
+    // freopen("test.txt", "r", stdin);
 
     int N, K;
     cin >> N >> K;
