@@ -122,7 +122,7 @@ int main()
     ios::sync_with_stdio(false);
     cin.tie(NULL);
 
-    //freopen("test.txt", "r", stdin);
+    // freopen("test.txt", "r", stdin);
 
     array<unique_ptr<Gear>, 4> gears;
 
@@ -130,16 +130,8 @@ int main()
     {
         string status;
         cin >> status;
-
-        uint8_t temp = 0;
-
-        for (int j = 0; j < status.length(); ++j)
-        {
-            temp = (temp << 1) + (status[j] - '0');
-        }
-
-        // cout << bitset<8>(temp) << '\n';
-        gears[i] = make_unique<Gear>(temp);
+        
+        gears[i] = make_unique<Gear>(stoi(status, nullptr, 2));
     }
 
     int K;
