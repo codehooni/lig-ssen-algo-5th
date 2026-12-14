@@ -1,5 +1,4 @@
 #include<iostream>
-#include<vector>
 #include<algorithm>
 
 using namespace std;
@@ -14,8 +13,7 @@ AI사용여부 : next_permutation 사용법을 위해 사용하였다.
 int main() {
 	int N;
 	int A[10] = {};
-	vector<int>P;
-	bool used[10] = {};
+    
 	cin >> N;
 	for (int i = 0; i < N; ++i) {
 		cin >> A[i];
