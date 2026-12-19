@@ -114,19 +114,11 @@ int main()
         {
             int n_r = c_r - dr[c_d];
             int n_c = c_c - dc[c_d];
+
+            if (room[n_r][n_c]) break; // 뒤가 벽이면 정지
             
-            if (visited[n_r][n_c])
-            {
-                if (room[n_r][n_c])
-                {
-                    break;
-                }
-                else
-                {
-                    c_r = n_r;
-                    c_c = n_c;
-                }
-            }
+            c_r = n_r;
+            c_c = n_c;
         }
     }
 
