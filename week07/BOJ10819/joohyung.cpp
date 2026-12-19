@@ -3,7 +3,7 @@
 #include <vector> 
 #include <cmath>
 #include <cstdio>
-
+#include <algorithm>
 using namespace std;
 // 알고리즘: 순열
 // 시간 복잡도: O(N!*N)
@@ -64,3 +64,24 @@ int main() {
 	cout << Largest << '\n';
 	return 0;
 }
+
+
+// 알고리즘: 순열방식
+// 시간복잡도: O(n!*n) (n!: 모든 순열 경우의 수, n: next_permutation 구현을 위한 시간 복잡도)
+// 풀이방식: next_permutation 함수를 활용하여 배열의 모든 순열의 경우를 활용하여 풀었습니다
+#if 0
+int main() {
+	input_data();
+	sort(arr.begin(), arr.end());
+	do {
+		int sum = 0;
+		int prev = arr[0];
+		for (int i = 1; i < N; i++) {
+			sum += abs(arr[i] - prev);
+			prev = arr[i];
+		}
+		if (sum > Largest) Largest = sum;
+	} while (next_permutation(arr.begin(), arr.end()));
+	cout << Largest << endl;
+}
+#endif

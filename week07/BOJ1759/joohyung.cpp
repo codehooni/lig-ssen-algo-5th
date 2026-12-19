@@ -69,3 +69,43 @@ int main() {
 
 	return 0;
 }
+
+
+// 알고리즘: 순열
+// 시간복잡도: 
+// 풀이방법: mask 배열에 next_permutation을 활용하여 모든 순열의 조합을 구할 수 있었습니다.
+#if 0
+int main() {
+	freopen("백준1759.txt", "r", stdin);
+	input_data();
+	
+	sort(candidates.begin(), candidates.end());
+	vector<bool> mask(candidates.size(), true);
+
+	for (int i = 0; i < L; i++) {
+		mask[i] = false;
+	}
+	
+	do{
+		string answer;
+		int v_cnt = 0, c_cnt = 0;
+		for (int i = 0; i < candidates.size(); i++) {
+			if (!mask[i]) {
+				char tmp = candidates[i];
+				answer += candidates[i];
+				if (tmp == 'a' || tmp == 'e' || tmp == 'i' || tmp == 'o' || tmp == 'u') {
+					v_cnt++;
+				}
+				else { c_cnt++; }
+
+			}
+		}
+
+		if (v_cnt >= 1 && c_cnt >= 2) {
+			cout << answer << endl;
+		}
+	} while (next_permutation(mask.begin(),mask.end()));
+	return 0;
+}
+
+#endif

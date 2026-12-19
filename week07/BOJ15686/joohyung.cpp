@@ -73,12 +73,17 @@ void calcCityDist() {
 
 // start: 이번에 고를 수 있는 첫 치킨집 인덱스 (중복 조합 방지)
 void selectChickens(int start) {
-	if (selected.size() == M) { // 종료 조건: M개를 모두 고름
+	int picked = selected.size();
+	if (picked == M) {
 		calcCityDist();
 		return;
 	}
 
-	for (int i = start; i < chickens.size(); i++) {
+	int K = chickens.size();
+	int remain = M - picked;  // 앞으로 더 골라야 할 개수
+
+	// i를 고른 뒤에도 뒤쪽에 remain - 1개가 남아 있어야 하므로 i <= K - remain
+	for (int i = start; i <= K - remain; i++) {
 		selected.push_back(chickens[i]);   // 선택
 		selectChickens(i + 1);             // 다음 치킨집 탐색
 		selected.pop_back();               // 원상복구 (백트래킹)
@@ -98,3 +103,66 @@ int main() {
 	cout << minCityDist << '\n';
 	return 0;
 }
+
+# if 0
+
+// 풀이방법: 조합:
+// 시간복잡도: O(N*MCK)
+// 풀이방법: 조합을 나타내기 위하여 Mask에다가 next_permutation 함수를 적용하여 비교적 간단하게 풀 수 있었습니다
+
+struct Point {
+	int r, c;
+};
+int arr[MAX][MAX];
+int main() {
+
+	// Step 1: 입력을 받는다
+	freopen("백준15686.txt", "r", stdin);
+
+	int N, M;
+	vector<Point> houses;
+	vector<Point> chickens;
+	
+	// Step 1: 입력을 받는다
+	cin >> N >> M;
+	for (int i = 0; i < N; i++) {
+		for (int j = 0; j < N; j++)
+		{
+			int tmp;
+			cin >> tmp;
+			if (tmp == 1) houses.push_back({ i,j });
+			else if (tmp == 2) chickens.push_back({ i,j });
+		}
+	}
+	
+	int total_chickens = chickens.size();
+	vector<bool> mask(total_chickens, true);
+
+	for (int i = 0; i < total_chickens - M; i++) 
+		mask[i] = false; // 내림차순 정렬
+
+	int MinDist = INT_MAX;
+	do {
+		int Dist=0;
+		for (int i = 0; i < houses.size(); i++) {
+			int tmp = INT_MAX;
+			for (int j = 0; j < total_chickens; j++) {
+				if (mask[j]) {
+					int delta = abs(houses[i].r - chickens[j].r) + abs(houses[i].c - chickens[j].c);
+					if (delta < tmp) tmp = delta;
+				}
+			}
+			Dist += tmp;
+
+		}
+
+		if (Dist < MinDist) MinDist = Dist;
+
+	} while (next_permutation(mask.begin(), mask.end()));
+
+	cout << MinDist << endl;
+
+	return 0;
+}
+
+# endif
