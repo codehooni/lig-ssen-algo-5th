@@ -21,6 +21,163 @@
 
 */
 
+// 1: 기존 풀이, 2: 수정버전 (OOP), 3: 수정버전 (최적)
+#define VERSION 3
+
+#if VERSION == 2
+
+// 수정버전 (OOP)
+
+#include <iostream>
+#include <vector>
+#include <array>
+
+using namespace std;
+
+class Pos {
+private:
+    int r, c;
+public:
+    constexpr Pos() : r(0), c(0) {}
+    constexpr Pos(int r, int c) : r(r), c(c) {}
+
+    Pos operator+(const Pos& o) const { return {r + o.r, c + o.c}; }
+    bool operator==(const Pos& o) const { return r == o.r && c == o.c; }
+    friend istream& operator>>(istream& is, Pos& p) { return is >> p.r >> p.c; }
+
+    int getR() const { return r; }
+    int getC() const { return c; }
+    array<Pos, 4> allDir() const;
+};
+
+constexpr Pos dirs[] = {{-1, 0}, {0, 1}, {1, 0}, {0, -1}};
+
+array<Pos, 4> Pos::allDir() const {
+    array<Pos, 4> ret;
+    for(int i = 0; i < 4; i++) ret[i] = *this + dirs[i];
+    return ret;
+}
+
+class Robot {
+private:
+    Pos pos;
+    int dir; // 0: 상, 1: 우, 2: 하, 3: 좌
+
+public:
+    friend istream& operator>>(istream& is, Robot& rb) { return is >> rb.pos >> rb.dir; }
+
+    void turnLeft()  { dir = (dir + 3) % 4; }
+
+    Pos here()  const { return pos; }
+    Pos front() const { return pos + dirs[dir]; }
+    Pos back()  const { return pos + dirs[(dir + 2) % 4]; }
+    void go()      { pos = front(); }
+    void reverse() { pos = back(); }
+
+    int getR() const { return pos.getR(); }
+    int getC() const { return pos.getC(); }
+    int getD() const { return dir; }
+};
+
+class Area {
+private:
+    int N;
+    int M;
+    vector<vector<int>> matrix;
+
+public:
+    friend istream& operator>>(istream& is, Area& a) { return is >> a.N >> a.M; }
+    void init() { 
+        matrix.resize(N, vector<int>(M)); 
+        for(auto& row: matrix) for(int& e: row) cin >> e;
+    }
+    bool isCleanHere(const Pos& p) const { return matrix[p.getR()][p.getC()] == 2; }
+    void setClean(const Pos& p) { matrix[p.getR()][p.getC()] = 2; }
+    bool isCleanAround(const Pos& p) const {
+        for(const auto& next : p.allDir())
+            if(matrix[next.getR()][next.getC()] == 0) return false;
+        return true;
+    }
+    bool isImpossible(const Pos& p) const { return matrix[p.getR()][p.getC()] == 1; }
+    bool canGo(const Pos& p) const { return matrix[p.getR()][p.getC()] == 0; }
+};
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    // Input Data
+    Area area; cin >> area; 
+    Robot rb; cin >> rb;
+    area.init();
+    
+    // Logic
+    int cnt = 0;
+    while(true) {
+        if(!area.isCleanHere(rb.here())) area.setClean(rb.here()), cnt++;
+        if(area.isCleanAround(rb.here())) {
+            rb.reverse();
+            if(area.isImpossible(rb.here())) break;
+        }
+        else {
+            rb.turnLeft();
+            if(area.canGo(rb.front())) rb.go();
+        }
+    }
+    
+    cout << cnt;
+
+    return 0;
+}
+
+#elif VERSION == 3
+
+// 수정버전 (최적)
+#include <iostream>
+#include <vector>
+#include <tuple>
+
+constexpr std::pair<int, int> D[] = {{-1, 0}, {0, 1}, {1, 0}, {0, -1}};
+
+struct Robot {
+    int r, c, d;
+
+    void turnLeft() { d = (d + 3) % 4; }
+    void move(int k) { r += D[d].first * k, c += D[d].second * k; } // 1: 전진, -1: 후진
+};
+
+int main() {
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    // Input Data
+    int N, M; std::cin >> N >> M;
+    Robot rb; std::cin >> rb.r >> rb.c >> rb.d;
+
+    std::vector<std::vector<int>> area(N, std::vector<int>(M));
+    for(auto& row: area) for(int& e: row) std::cin >> e;
+
+    // Logic
+    int cnt = 0;
+    while(area[rb.r][rb.c] != 1) {
+        if(area[rb.r][rb.c] == 0) area[rb.r][rb.c] = 2, cnt++;
+
+        bool moved = false; int k = 4;
+        while(k-- && !moved) {
+            rb.turnLeft();
+            if(area[rb.r + D[rb.d].first][rb.c + D[rb.d].second] == 0) rb.move(1), moved = true;
+        }
+        if(!moved) rb.move(-1);
+    }
+
+    std::cout << cnt;
+
+    return 0;
+}
+
+#elif VERSION == 1
+
+// 기존 풀이
 #include <iostream>
 #include <vector>
 #include <array>
@@ -75,3 +232,5 @@ int main() {
 
     return 0;
 }
+
+#endif
