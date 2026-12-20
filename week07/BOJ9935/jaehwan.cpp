@@ -1,8 +1,8 @@
 // BOJ 9935 문자열 폭발
 
-// 1. 핵심 로직: 폭발 문자열의 문자 하나마다 입력 문자열을 순회하며 찾아낸 문자를 삭제
-// 2. 선정 이유: 이것 외에 최적화할 방법이 생각이 나지 않음.
-// 3. 시간 복잡도: O(N^2)
+// 1. 핵심 로직: 빈 문자열에 한 문자씩 쌓으면서 끝의 문자열이 폭발 문자열과 같은지 비교
+// 2. 선정 이유: 의진님 코드를 보고 배웠습니다..
+// 3. 시간 복잡도: O(N*M)
 #include <iostream>
 #include <string>
 
@@ -10,21 +10,39 @@ using namespace std;
 
 string input;
 string boom;
+string answer="";
+int answer_len = 0;
+int boom_len;
 
 void Init()
 {
     cin >> input >> boom;
+    boom_len = boom.size();
+}
+
+bool IsBoom()
+{
+    return boom_len <= answer_len && answer.substr(answer_len - boom_len, boom_len) == boom;
 }
 
 int main()
 {
     Init();
-    for(auto iter = boom.begin(); iter != boom.end(); iter++)
+    
+    for(char c : input)
     {
-        for(int iiter = input.find(*iter); iiter != input.npos; iiter = input.find(*iter))
-            input.erase(iiter, 1);
+        answer += c;
+        answer_len++;
+        
+        if (IsBoom())
+        {
+            answer = answer.erase(answer_len - boom_len, boom_len);
+            answer_len -= boom_len;
+        }
     }
-    if(input.empty()) cout << "FRULA";
-    else cout << input;
+    
+    if (answer.empty()) cout << "FRULA";
+    else cout << answer;
+    
     return 0;
 }
