@@ -1,7 +1,6 @@
-#include <iostream>
+#include<iostream>
 #include<vector>
-#include<algorithm>
-
+#include<string>
 using namespace std;
 /*
 핵심로직 : 문자열에 폭발 문자열이 존재하는지 확인하고, 존재하면 폭발 문자열을 제거한다.
@@ -13,21 +12,29 @@ using namespace std;
 AI사용여부 : AI보고 코드 제출하였으며, 혼자서 코드 다시 짜보고 있는 중입ㄴ디ㅏ.
 
 */
+
+
+
 int main() {
-    
-    string s, bomb;
-    cin >> s >> bomb;
-    int L = bomb.size();
+	string text;
+	string bomb;
+	cin >> text>>bomb;
+	vector<int>a;
+	//vector<char>st;
+	string st="";
+	int n;
+	n = text.size();
+	int bs =bomb.size();
+	for (int i = 0; i < n; ++i) {
+		st.push_back(text[i]);
+		int ss = st.size();
+		if (st.back() == bomb.back()) {
+			if (ss>=bs && !st.compare(ss -bs, bs, bomb)) {
+				st.erase(ss - bs, bs);
+			}
+		}
+	}
+	if (st == "") cout << "FRULA";
+	else cout << st;
 
-    string st;
-    for (char ch : s) {
-        st.push_back(ch);
-        if (ch == bomb.back() && (int)st.size() >= L &&
-            st.compare(st.size() - L, L, bomb) == 0) {
-            st.resize(st.size() - L);
-        }
-    }
-
-    cout << (st.empty() ? "FRULA" : st) << '\n';
-    return 0;
 }
