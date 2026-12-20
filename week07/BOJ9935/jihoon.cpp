@@ -35,9 +35,10 @@ int main() {
 
     for(char c: s) {
         ans.push_back(c);
-        if(ans.size() >= boom.size() && c == boom.back()
-            && ans.substr(ans.size() - boom.size()) == boom)
-                ans.resize(ans.size() - boom.size());
+        
+        int pos = (int)ans.size() - (int)boom.size();
+        if(pos >= 0 && c == boom.back() && ans.substr(pos) == boom)
+            ans.resize(pos);
     }
 
     cout << (ans.empty() ? "FRULA" : ans);
