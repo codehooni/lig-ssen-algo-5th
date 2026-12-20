@@ -31,7 +31,7 @@ vector<Point> houses;          // 모든 집의 좌표
 vector<Point> chickens;        // 모든 치킨집의 좌표
 vector<Point> selected;        // 현재 조합에서 고른(남길) 치킨집의 좌표
 
-int minCityDist = INT_MAX;     // 지금까지 찾은 도시의 치킨 거리 최솟값
+int minCityDist = MAX_N*MAX_N*MAX_N*2;     // 지금까지 찾은 도시의 치킨 거리 최솟값
 
 void input_data() {
 	cin >> N >> M;

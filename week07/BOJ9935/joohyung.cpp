@@ -27,37 +27,31 @@ void input_data() {
 }
 
 // 스택 맨 위 M글자가 폭발 문자열과 일치하는지 확인
-bool check(const vector<char>& st) {
+bool check(const string & answer) {
 
 	const size_t m = explosives.size();
-	const size_t start = st.size() - m;
+	const size_t start = answer.size() - m;
 	for (int i = 0; i < m; i++)
 	{
-		if (st[start+i] != explosives[i])
+		if (answer[start+i] != explosives[i])
 			return false;
 	}
 
 		return true;
 }
 void solution() {
-	vector<char> st;// stack으로 작동
+	string answer;// stack으로 작동
+	const size_t m=explosives.size();
 	for (int i = 0; i < src.size(); i++) {
-		st.push_back(src[i]); // 
-		if (st.size() >= explosives.size() && st.back()==explosives.back() && check(st)) { // stack의 길이가 폭팔물의 길이를 초과하는 경우 
-			st.resize(st.size() - explosives.size());
+		answer.push_back(src[i]); // 
+		if (answer.size() >= m && answer.back()==explosives.back() && check(answer)) { // stack의 길이가 폭팔물의 길이를 초과하는 경우 
+			answer.resize(answer.size() - m);
 		}
 	}
 
-	if (st.empty()) {
-		cout << "FRULA" << '\n';
-		return;
-	}
+	if (answer.empty())
+		answer="FRULA";
 
-	string answer;
-	for (int i = 0; i < st.size(); i++)
-	{
-		answer += st[i];
-	}
 	cout << answer << '\n';
 	return;
 }

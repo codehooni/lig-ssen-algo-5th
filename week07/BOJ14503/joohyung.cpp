@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include <sstream>
+#include <limits>
 
 #define MAX (50)
 using namespace std;
@@ -27,20 +28,24 @@ void input_data() {
 	cin >> N >> M;
 
 	cin >> robot.r >> robot.c >> robot.dir;
-
+	cin.ignore(numeric_limits<streamsize>::max(), '\n');
 	string tmp;
+	
 	for (int i = 0; i < N; i++) {
 		getline(cin, tmp);
-		stringstream ss(tmp);
+		// stringstream ss(tmp);
+		if (!tmp.empty() && tmp.back() == '\r') {
+			tmp.pop_back(); // CRLF(\r\n) 환경 방어
+		}
 		for (int j = 0; j < M; j++) {
-			cin >> arr[i][j];
+			arr[i][j]=tmp[2*(j)]-'0';
 		}
 	}
 }
 
 void Solution(int & cnt) {
-	if (washed[robot.r][robot.c] == 0) { // 1. 현재 칸이 아직 청소되지 않은 경우, 현재 칸을 청소한다
-		washed[robot.r][robot.c] = 1;
+	if (washed[robot.r][robot.c] == false) { // 1. 현재 칸이 아직 청소되지 않은 경우, 현재 칸을 청소한다
+		washed[robot.r][robot.c] = true;
 		cnt += 1;
 	}
 
@@ -54,7 +59,7 @@ void Solution(int & cnt) {
 		 nc = robot.c + dc[i];
 		if (nr < 0 || nr >= N || nc < 0 || nc >= M || arr[nr][nc]) continue;
 
-		if (washed[nr][nc]==0) {
+		if (washed[nr][nc]==false) {
 			found = true;
 			break;
 		}
