@@ -17,7 +17,7 @@ int N, M, x, y, d, cnt;
 vector<vector<bool>> arr;
 vector<vector<bool>> visited;
 
-// 각각 남, 동, 북, 서
+// 각각 북, 동, 남, 서
 vector<pair<int, int>> dir = { {-1,0}, {0,1}, {1,0} , {0,-1} };
 bool isRun = true;
 
