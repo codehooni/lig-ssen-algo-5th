@@ -5,13 +5,8 @@
 using namespace std;
 
 /*
-FILES 크기: 1000, 각 문자열 길이: 100
-HEAD / NUMBER / (TAIL)   
-문자 / 숫자    / 문자 + 숫자
-
-1) HEAD 기준 정렬 (대소문자 비교X)
-2) HEAD가 같으면 NUMBER 숫자값 기준 정렬
-3) HEAD,NUMBER이 같으면 순서 유지
+1. 핵심 로직: 문자열에서 NUMBER 부분의 인덱스를 찾은 뒤 pstring 구조체 (HEAD + NUMBER, 입력순서)를 생성하여 정렬
+2. 선택 근거: 출력을 위한 원본이 필요하고, 정렬도 같이 해야하므로 구조체를 생성하여 정렬
 
 */
 typedef struct {
@@ -35,8 +30,8 @@ pstring parseString(const string& s, int order) {
     for (char& c : head) c = static_cast<char>(tolower(static_cast<unsigned char>(c)));
     
     int numEnd = numIdx;
+    // 최대 5자리까지 NUMBER 부분을 확인
     while (numEnd < static_cast<int>(s.size()) && numEnd - numIdx < 5 && isdigit(static_cast<unsigned char>(s[numEnd]))) numEnd++;
-    // number: 숫자부
     int number = (numIdx < numEnd) ? stoi(s.substr(numIdx, numEnd - numIdx)) : 0;
     return {s, head, number, order};
 }
