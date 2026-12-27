@@ -39,47 +39,28 @@ vector<int> answer = { -1 };
 int maxDiff = 0;
 int n;
 
-pair<int, int> getScore() {
-    int aScore = 0, rScore = 0;
+int getDiff() {
+    int diff = 0;
     for(int i = 0; i < 10; i++) {
-        if(apeach[i] == 0 && rion[i] == 0) continue;
-        
-        if(apeach[i] >= rion[i]) aScore += 10 - i;
-        else rScore += 10 - i;
+        if(apeach[i] < rion[i]) diff += 10 - i;
+        else if(apeach[i] > 0) diff -= 10 - i;
     }
-    return {aScore, rScore};
-}
-
-vector<int>& cmpScore() {
-    for(int i = 10; i >= 0; i--) {
-        if(rion[i] < answer[i]) return answer;
-        else if(rion[i] > answer[i]) return rion;
-    }
-    
-    // 모두 같을 경우
-    return answer;
+    return diff;
 }
 
 void bt(int start, int depth) {
     if(depth == n) {
-        auto [a, r] = getScore();
-        int diff = r - a;
-        if(diff <= 0) return;
-        
+        int diff = getDiff();
         if(diff > maxDiff) {
             maxDiff = diff;
             answer = rion;
-        } else if(maxDiff == diff) {
-            answer = cmpScore();
         }
         return;
     }
         
-    for(int i = start; i >= 0; i--) {
+    for(int i = start; i <= 10; i++) {
         rion[10 - i]++;
-        
         bt(i, depth + 1);
-        
         rion[10 - i]--;
     }
 }
@@ -87,7 +68,7 @@ void bt(int start, int depth) {
 vector<int> solution(int argN, vector<int> argInfo) {
     n = argN, apeach = move(argInfo);
     
-    bt(10, 0);
+    bt(0, 0);
     
     return answer;
 }
