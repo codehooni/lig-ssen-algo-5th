@@ -4,12 +4,9 @@
 using namespace std;
 
 /*
-어피치 n발 -> 라이언 n발
-과녁: 1~9, 과녁밖 = 0
-과녁 안 k=1~9에 대해서
-k점에 맞힌 개수가 많은 쪽이 k점 획득 (같으면 어피치, 둘 다 0이면 0)
-
-라이언의 점수가 가장 크게 되는 vector<int> 배치 (0~10)
+1) 핵심 로직: k(1~10)점 칸에서 [어피치+1]을 쏘고 k점 획득 또는 아무것도 쏘지 않고 0점 (다음칸에 투자) 둘 중 하나만 선택
+            남은 화살은 전부 0점 칸으로 보내기
+2) 선택 근거: 각 칸에서 획득할 수 있는 점수는 k점 또는 0점이므로 마지막에 한 번에 검사해야한다.
 */
 
 class lion {
@@ -29,6 +26,7 @@ private:
         }
         return (ryan - apeach);
     }
+    // sol과 maxSol을 비교하여, 더 높은 점수칸에 많이 맞혔다면 true 반환 (같은 점수일때 갱신여부)
     bool isBetter(const vector<int> & sol) {
         if (maxSol.empty()) return true;
         for (int i = 10; i >=0; i--) if (sol[i] != maxSol[i]) return sol[i] > maxSol[i];
@@ -51,7 +49,7 @@ public:
             }
             return;
         }
-
+        // 0점에는 남은 화살을 모두 사용해야 함
         if (i == 10) {
             int temp = arrow;
             curSol[i] = temp;
@@ -61,7 +59,7 @@ public:
             curSol[i] = 0;
             return;
         }
-
+        // 1) apeach보다 한 개만 더 쏴서 점수 획득하기
         int need = info[i] + 1;
         if (arrow >= need) {
             curSol[i] = need;
@@ -70,7 +68,7 @@ public:
             arrow += need;
             curSol[i] = 0;
         }
-
+        // 2) 해당 점수칸은 맞히지 않고 넘어기가
         setSol(i + 1, info);
     }
     vector<int> getAnswer() const {
