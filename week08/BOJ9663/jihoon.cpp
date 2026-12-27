@@ -22,6 +22,11 @@
 
 */
 
+#define VERSION 2
+
+// 첫 풀이
+#if VERSION == 0
+
 #include <iostream>
 #include <vector>
 
@@ -62,3 +67,73 @@ int main() {
 
     return 0;
 }
+
+#endif
+
+#if VERSION == 1
+
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+vector<vector<int>> board(15 + 2, vector<int>(15 + 2));
+int n;
+int cnt = 0;
+
+void mask(int r, int c, int d) {
+    for(int i = 1; r + i <= n; i++) {
+        board[r + i][c] += d;
+        if(c + i <= n) board[r + i][c + i] += d;
+        if(c - i >= 1) board[r + i][c - i] += d;
+    }
+}
+
+void back(int r) {
+    if(r == n + 1) { cnt++; return; } 
+
+    for(int c = 1; c <= n; c++) {
+        if(board[r][c]) continue;
+        mask(r, c, 1);
+        back(r + 1);
+        mask(r, c, -1);
+    }
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    cin >> n;
+    back(1);
+    cout << cnt;
+
+    return 0;
+}
+
+#endif
+
+#if VERSION == 2
+
+#include <iostream>
+
+using namespace std;
+
+int n, cnt = 0;
+
+void back(int r, int col, int d1, int d2) {
+    if(r == n) { cnt++; return; }
+    for(int c = 0; c < n; c++) {
+        int b = 1 << c;
+        if((col | d1 | d2) & b) continue;
+        back(r + 1, col | b, (d1 | b) << 1, (d2 | b) >> 1);
+    }
+}
+
+int main() {
+    cin >> n;
+    back(0, 0, 0, 0);
+    cout << cnt;
+}
+
+#endif
