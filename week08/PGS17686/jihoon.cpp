@@ -6,8 +6,7 @@
 
 [AI 사용]
 - 직접: HEAD / NUMBER 분리, 비교 함수 구조
-- AI: getLen 무한 루프 원인, sort → stable_sort, 숫자로 끝나는 파일명 처리,
-  NUMBER 최대 5글자 제한 (수정 코드 제공받음)
+- AI: getLen 무한 루프 원인, sort → stable_sort, 숫자로 끝나는 파일명 처리, NUMBER 최대 5글자 제한 (수정 코드 제공받음)
 
 1. 아이디어
 - 첫 숫자 위치(f)와 숫자 길이(최대 5)를 구해 HEAD, NUMBER를 나눈다.
