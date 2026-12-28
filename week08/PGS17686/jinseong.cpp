@@ -33,8 +33,8 @@ bool checkHead(const char ch) {
     return !isdigit((unsigned char)ch);
 }
 
-bool checkNumber(const char ch, const int curNum) {
-    return isdigit((unsigned char)ch) && !(curNum / 10000);
+bool checkNumber(const char ch, const int cnt) {
+    return isdigit((unsigned char)ch) && cnt < 5;
 }
 
 vector<string> sortFiles(vector<string> &files) {
@@ -43,10 +43,10 @@ vector<string> sortFiles(vector<string> &files) {
     int order = 0;
     
     for (const string& f : files) {
-        int i = 0;
+        int i = 0, j = 0;
         FileDesc fd = { "", 0, order++ };
         while (checkHead(f[i])) fd.head += tolower((unsigned char)f[i++]);
-        while (checkNumber(f[i], fd.number)) fd.number = fd.number * 10 + f[i++] - '0';
+        while (checkNumber(f[i + j], j - i)) fd.number = fd.number * 10 + f[i + j++] - '0';
         desc.push_back(move(fd));
     }
 
